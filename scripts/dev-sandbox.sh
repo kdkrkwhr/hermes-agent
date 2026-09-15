@@ -444,6 +444,11 @@ if [ ! -f "$SANDBOX_ROOT/root/certs/ca.pem" ]; then
     exit 1
   fi
 fi
+# npm uses the proxy too: Node must trust its generated CA as well as
+# real upstream roots. Keep verification enabled for both connection paths.
+cat "$SANDBOX_ROOT/root/certs/real-ca.pem" "$SANDBOX_ROOT/root/certs/ca.pem" \
+  > "$SANDBOX_ROOT/root/certs/client-ca.pem"
+
 GIT_UPLOAD_PACK="$(command -v git-upload-pack)"
 sed "s|@GIT_UPLOAD_PACK@|$GIT_UPLOAD_PACK|" "$SANDBOX_ASSETS/ssh-shim.sh" \
   > "$SANDBOX_ROOT/root/usr/bin/ssh"
