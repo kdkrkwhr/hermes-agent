@@ -72,6 +72,19 @@ jobs:
           fetch-tags: true
           sparse-checkout: scripts/sandbox/pick-release-tags.sh
           sparse-checkout-cone-mode: false
+      # Forks do not inherit upstream tags. The sandbox installs starting
+      # versions from NousResearch/hermes-agent already; use those release
+      # tags when this checkout has none, while keeping fork HEAD as the
+      # update target. Never overwrite release tags a fork already owns.
+      - name: Fetch upstream release tags for an untagged fork
+        if: github.repository != 'NousResearch/hermes-agent'
+        run: |
+          set -euo pipefail
+          if ! git tag --list 'v*' | grep -Eq '^v[0-9]{4}\.[0-9]+\.[0-9]+(\.[0-9]+)?$'; then
+            git fetch --depth=1 --filter=blob:none --no-tags \
+              https://github.com/NousResearch/hermes-agent.git \
+              'refs/tags/v*:refs/tags/v*'
+          fi
       - id: pick
         run: |
           set -euo pipefail
