@@ -20,19 +20,6 @@
 
 Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://hermes-agent.nousresearch.com/docs/integrations/providers). Switch with `hermes model` — no code changes, no lock-in.
 
-## Source map for this fork
-
-```mermaid
-flowchart LR
-    cli["Interactive terminal"] --> core["AIAgent conversation loop"]
-    gateway["Messaging gateway"] --> core
-    core --> providers["Model provider adapters"]
-    core --> tools["Tool dispatch"]
-    core --> sessions["SQLite session history"]
-```
-
-This is a fork of [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent). Follow a request from the [CLI](cli.py) or [gateway](gateway/run.py) into the [agent loop](run_agent.py). The [tool dispatcher](model_tools.py) runs tool calls, and the [session store](hermes_state.py) keeps conversation history.
-
 <table>
 <tr><td><b>A real terminal interface</b></td><td>Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.</td></tr>
 <tr><td><b>Lives where you do</b></td><td>Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process. Voice memo transcription, cross-platform conversation continuity.</td></tr>
